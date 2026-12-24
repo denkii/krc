@@ -1,5 +1,5 @@
 // Baukasten: sechs Schritte, links das 3D-Modell, rechts die Auswahl. Fuer Webseite und App.
-import { el, t, lang, M, money, num, opt, cfgPrice, leerCfg, cfgOf, item, addLine, allergenText, diet, asset, d3, crunch, linePrice, nameOf, calm } from './common.js';
+import { el, t, lang, M, money, num, opt, cfgPrice, leerCfg, cfgOf, item, addLine, allergenText, diet, asset, cut, d3, crunch, linePrice, nameOf, calm } from './common.js';
 const STEPS = ['crust', 'fill', 'sauce', 'fresh', 'extra', 'side'], SINGLE = { crust: 1, fill: 1, side: 1 };
 export function builder(root, { onAdd } = {}) {
   let cfg = leerCfg(), von = null, step = 0, scene = null, tot = false;
@@ -14,7 +14,7 @@ export function builder(root, { onAdd } = {}) {
   function zufall() { const r = a => a[Math.floor(Math.random() * a.length)], some = (g, n) => M.options[g].map(o => o.id).filter(id => id !== 'doppelt').sort(() => Math.random() - .5).slice(0, n); von = null; cfg = { crust: r(M.options.crust).id, fill: r(M.options.fill).id, sauce: some('sauce', 2), fresh: some('fresh', 2 + Math.floor(Math.random() * 2)), extra: some('extra', Math.random() < .6 ? 1 : 0), side: null }; crunch(.5); update(); }
   function tile(g, o) {
     const on = SINGLE[g] ? cfg[g] === o.id : cfg[g].includes(o.id), extraSauce = g === 'sauce' && !on && cfg.sauce.length >= M.maxSauce, p = extraSauce ? M.sauceExtra : o.p, txt = p ? (g === 'fill' ? money(p) : `+${num(p)}`) : '';
-    return el('button', { type: 'button', class: `bk-kachel g-${g}`, role: SINGLE[g] ? 'radio' : 'checkbox', 'aria-checked': String(on), style: { '--k': o.col || '' }, onclick: () => pick(g, o.id) }, el('img', { src: asset(`img/opt/${g}-${o.id}.webp`), alt: '', loading: 'lazy', width: 360, height: 270, onerror: e => e.target.classList.add('fehlt') }), el('span', { class: 'n' }, o[lang].split(':')[0]), el('span', { class: 'p' }, txt || (g === 'side' ? '' : ' ')));
+    return el('button', { type: 'button', class: `bk-kachel g-${g}`, role: SINGLE[g] ? 'radio' : 'checkbox', 'aria-checked': String(on), style: { '--k': o.col || '' }, onclick: () => pick(g, o.id) }, el('img', { src: g === 'side' ? cut(o.id) : asset(`img/opt/${g}-${o.id}.webp`), alt: '', loading: 'lazy', width: 360, height: 270, onerror: e => e.target.classList.add('fehlt') }), el('span', { class: 'n' }, o[lang].split(':')[0]), el('span', { class: 'p' }, txt || (g === 'side' ? '' : ' ')));
   }
   function draw() {
     const g = STEPS[step]; tabs.replaceChildren(...STEPS.map((s, i) => el('button', { type: 'button', role: 'tab', class: 'bk-tab', 'aria-selected': String(i === step), onclick: () => go(i) }, t('st_' + s)))); const akt = tabs.children[step]; if (akt) tabs.scrollLeft = akt.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - akt.offsetWidth) / 2;
