@@ -28,3 +28,8 @@ function abspielen() {
 start.addEventListener('click', abspielen);
 $('.ton')?.addEventListener('click', () => setTimeout(() => { if (v) v.muted = !store.sound; }));
 addEventListener('krc:lang', texte); texte();
+// Direktlink …/#film: erst springen, wenn site.js alle Texte gesetzt hat (Klasse «da»), sonst verschiebt sich die Seite und der Abspielknopf liegt ausserhalb
+if (location.hash === '#film') {
+  const h = document.documentElement, hin = () => requestAnimationFrame(() => bild.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  if (h.classList.contains('da')) hin(); else new MutationObserver((_, o) => { if (h.classList.contains('da')) { o.disconnect(); hin(); } }).observe(h, { attributes: true, attributeFilter: ['class'] });
+}

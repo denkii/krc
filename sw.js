@@ -1,5 +1,5 @@
 /* KRC! Service Worker: Huelle sofort offline, Bilder und Modelle beim ersten Ansehen */
-const V = 'krc-3', HUELLE = V + '-huelle', GUT = V + '-inhalt';
+const V = 'krc-4', HUELLE = V + '-huelle', GUT = V + '-inhalt';
 const KERN = ['./app/', './assets/css/basis.css', './assets/css/app.css', './assets/js/app.js', './assets/js/common.js', './assets/js/i18n.js', './assets/js/builder.js', './assets/js/krach.js', './assets/data/menu.json', './assets/fonts/geologica-krc.woff2', './assets/img/krc-hell.svg', './assets/img/krc-mk-hell.svg', './assets/img/icon.svg', './assets/img/stempel.webp', './manifest.webmanifest'];
 addEventListener('install', e => e.waitUntil(caches.open(HUELLE).then(c => c.addAll(KERN))));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('krc-') && !n.startsWith(V)).map(n => caches.delete(n)))).then(() => clients.claim())));
