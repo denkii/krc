@@ -1,0 +1,18 @@
+/* KRC! Werbespot: der Film als Streifen in voller Hoehe am linken Rand, die Ueberschrift daneben */
+.film { --fh: clamp(36rem, min(100svh, 76vw), 62rem); --sp: clamp(2rem, 6vw, 6.5rem); background: var(--aub); color: var(--crm); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp); padding-right: var(--rand); align-items: center; }
+/* Schriftgroesse aus der Breite, die neben dem Film bleibt: das laengste Wort («Fuenfundzwanzig») misst gut acht Geviert */
+.film h2 { font-size: clamp(2.2rem, calc((100vw - var(--fh) * .5625 - var(--sp) - var(--rand)) / 8.5), 6rem); }
+.film-text { grid-area: 1 / 2; display: grid; gap: 1.6rem; padding-block: clamp(3rem, 8vh, 6rem); } .film-text p { font-size: 1.2rem; max-width: 34ch; }
+.film-bild { grid-area: 1 / 1; position: relative; height: var(--fh); aspect-ratio: 9 / 16; }
+.film-bild video, .film-start, .film-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-bild video { background: #1b0510; } .film-bild video:focus-visible { outline-offset: -3px; }
+/* rechte Kante gebrochen wie die Kruste, nur solange das Standbild steht: die Bedienung des Players bleibt ganz */
+.film-start { display: block; clip-path: polygon(0 0, calc(100% - 6px) 0, calc(100% - 20px) 7%, calc(100% - 3px) 13%, calc(100% - 24px) 22%, calc(100% - 9px) 29%, 100% 37%, calc(100% - 17px) 45%, calc(100% - 5px) 54%, calc(100% - 26px) 63%, calc(100% - 8px) 71%, calc(100% - 19px) 80%, calc(100% - 2px) 88%, calc(100% - 13px) 95%, calc(100% - 7px) 100%, 0 100%); }
+.film-start .knopf { position: absolute; left: 50%; bottom: clamp(1.4rem, 5%, 3rem); translate: -50% 0; gap: .7rem; white-space: nowrap; } .film-start .knopf svg { flex: none; width: 1rem; height: 1rem; fill: currentColor; } .film-start .knopf i { font-style: normal; font-weight: 500; }
+.film-start:hover .knopf { background: var(--amb); } .film-start:active .knopf { transform: translateY(2px); } .film-start:focus-visible { outline: 4px solid var(--amb); outline-offset: -10px; }
+.film-bild[data-an] .film-start { visibility: hidden; }
+@media (max-width: 860px) {
+  .film { grid-template-columns: minmax(0, 1fr); gap: 0; padding-right: 0; } .film-text { grid-area: 1 / 1; padding: 4.5rem var(--rand) 2.2rem; }
+  .film-bild { grid-area: 2 / 1; width: 100%; height: auto; } .film h2 { font-size: clamp(1.9rem, 10.4vw, 4rem); } .film-start { clip-path: none; } .film-start .knopf { bottom: 6%; }
+}
+@media (min-width: 560px) and (max-width: 860px) { .film-bild { width: min(100%, 30rem, max(56.25svh, 15rem)); margin-left: var(--rand); margin-bottom: 4rem; } }

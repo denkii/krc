@@ -9,15 +9,16 @@
 <meta property="og:title" content="KRC! Skopje"><meta property="og:type" content="website"><meta property="og:image" content="https://denkii.github.io/krc/assets/img/teilen.jpg">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/img/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/geologica-krc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/basis.css"><link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/basis.css"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/film.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/film.js"></script>
 </head>
 <body>
 <a class="sprung" href="#menue" data-t="skip">Кон содржината</a>
 <header class="kopf">
   <a class="kopf-logo" href="#held" aria-label="KRC!"><img src="assets/img/krc-hell.svg" alt="" width="118" height="42"></a>
-  <nav class="kopf-nav" aria-label="KRC!"><a href="#menue" data-t="nav_menu">Мени</a><a href="#bauen" data-t="nav_build">Состави</a><a href="#krach" data-t="nav_krach">Крц</a><a href="#lokal" data-t="nav_place">Локал</a></nav>
+  <nav class="kopf-nav" aria-label="KRC!"><a href="#menue" data-t="nav_menu">Мени</a><a href="#bauen" data-t="nav_build">Состави</a><a href="#krach" data-t="nav_krach">Крц</a><a href="#lokal" data-t="nav_place">Локал</a><a href="#film" data-film="nav">Филм</a></nav>
   <div class="kopf-rechts"><button class="ton" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.500 9.500Z"/><path class="wellen" d="M16 8.500c1.900 1.900 1.900 5.100 0 7M18.600 6c3.300 3.300 3.300 8.700 0 12"/><path class="stumm" d="M16.500 9.500l5 5m0-5l-5 5"/></svg></button><span class="sprache-platz"></span><a class="knopf klein" href="app/"><span class="weit" data-t="nav_app">Отвори апликација</span><span class="kurz">App</span></a></div>
 </header>
 <main>
@@ -31,6 +32,11 @@
 <section class="idee" id="idee">
   <div class="idee-text"><h2 data-t="idea_h">Кората е лебот</h2><p data-t="idea_p"></p></div>
   <div class="idee-bahn"><ol class="idee-stapel"></ol></div>
+</section>
+
+<section class="film" id="film">
+  <div class="film-text"><h2 data-film="h">Дваесет и пет секунди крцкање</h2><p data-film="p"></p></div>
+  <div class="film-bild"><button class="film-start" type="button"><img src="assets/img/film-540.webp" srcset="assets/img/film-540.webp 540w, assets/img/film-1080.webp 1080w" sizes="(max-width: 860px) 100vw, 57vh" width="1080" height="1920" loading="lazy" decoding="async" alt=""><span class="knopf hell"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1l13 7-13 7z"/></svg><span data-film="play">Пушти го филмот</span><i>0:25</i></span></button></div>
 </section>
 
 <section class="menue" id="menue">
@@ -65,7 +71,7 @@
     <div class="handy-tasten"><button class="knopf hell" id="installieren" type="button" hidden data-t="install"></button><a class="knopf hell" href="app/" data-t="nav_app">Отвори апликација</a></div></div>
 </section>
 </main>
-<footer class="fuss"><img src="assets/img/krc-hell.svg" alt="KRC!" width="200" height="71" loading="lazy"><p data-t="foot"></p><nav aria-label="KRC!"><a href="#menue" data-t="nav_menu"></a><a href="#bauen" data-t="nav_build"></a><a href="#krach" data-t="nav_krach"></a><a href="#lokal" data-t="nav_place"></a><a href="app/" data-t="nav_app"></a></nav><p class="fuss-klein" data-t="al_note"></p></footer>
+<footer class="fuss"><img src="assets/img/krc-hell.svg" alt="KRC!" width="200" height="71" loading="lazy"><p data-t="foot"></p><nav aria-label="KRC!"><a href="#menue" data-t="nav_menu"></a><a href="#bauen" data-t="nav_build"></a><a href="#krach" data-t="nav_krach"></a><a href="#lokal" data-t="nav_place"></a><a href="#film" data-film="nav"></a><a href="app/" data-t="nav_app"></a></nav><p class="fuss-klein" data-t="al_note"></p></footer>
 <dialog class="blatt" id="blatt"></dialog>
 </body>
 </html>
