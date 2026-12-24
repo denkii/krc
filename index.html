@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRC! Skopje</title>
+<meta name="description" content="Кора од бурек од врел калап за вафли, полна и гласна. Концепт за брза храна во Скопје.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#D42A1C">
+<meta property="og:title" content="KRC! Skopje"><meta property="og:type" content="website"><meta property="og:image" content="https://denkii.github.io/krc/assets/img/teilen.jpg">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/img/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/geologica-krc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/basis.css"><link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="sprung" href="#menue" data-t="skip">Кон содржината</a>
+<header class="kopf">
+  <a class="kopf-logo" href="#held" aria-label="KRC!"><img src="assets/img/krc-hell.svg" alt="" width="118" height="42"></a>
+  <nav class="kopf-nav" aria-label="KRC!"><a href="#menue" data-t="nav_menu">Мени</a><a href="#bauen" data-t="nav_build">Состави</a><a href="#krach" data-t="nav_krach">Крц</a><a href="#lokal" data-t="nav_place">Локал</a></nav>
+  <div class="kopf-rechts"><button class="ton" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.500 9.500Z"/><path class="wellen" d="M16 8.500c1.900 1.900 1.900 5.100 0 7M18.600 6c3.300 3.300 3.300 8.700 0 12"/><path class="stumm" d="M16.500 9.500l5 5m0-5l-5 5"/></svg></button><span class="sprache-platz"></span><a class="knopf klein" href="app/"><span class="weit" data-t="nav_app">Отвори апликација</span><span class="kurz">App</span></a></div>
+</header>
+<main>
+<section class="held" id="held" data-schlag="0">
+  <div class="held-wort" aria-hidden="true"></div>
+  <div class="held-buehne"><img class="held-bild" src="assets/img/cut/bomba-1200.webp" alt="" width="1200" height="900" fetchpriority="high"><canvas class="held-canvas" aria-hidden="true"></canvas></div>
+  <div class="held-text"><h1 data-t="hero">Кора од бурек, полна и гласна.</h1></div>
+  <div class="held-tun"><p class="held-hinweis" aria-live="polite"></p><div class="held-tasten"><button class="knopf hell" id="schlag" type="button"></button><a class="textknopf" href="#bauen" data-t="build">Состави кора</a></div></div>
+</section>
+
+<section class="idee" id="idee">
+  <div class="idee-text"><h2 data-t="idea_h">Кората е лебот</h2><p data-t="idea_p"></p></div>
+  <div class="idee-bahn"><ol class="idee-stapel"></ol></div>
+</section>
+
+<section class="menue" id="menue">
+  <div class="menue-kopf"><h2 data-t="menu_h">Тринаесет крцкави работи</h2><p data-t="menu_p"></p></div>
+  <div class="mosaik"></div>
+</section>
+
+<section class="bauen" id="bauen">
+  <div class="bauen-kopf"><h2 data-t="build_h">Состави своја кора</h2><p data-t="build_p"></p><p class="bauen-zahl"></p></div>
+  <div class="bk" id="baukasten"></div>
+</section>
+
+<section class="krachen" id="krach">
+  <div class="krachen-kopf"><h2 data-t="krach_h">Колку е гласен твојот залак?</h2><p data-t="krach_p"></p></div>
+  <div id="krachmesser"></div>
+</section>
+
+<section class="lokal" id="lokal">
+  <div class="lokal-kopf"><h2 data-t="place_h">Таван како калап за вафли</h2><p data-t="place_p"></p></div>
+  <div class="lokal-band" tabindex="0" role="group"></div>
+</section>
+
+<section class="insta" id="instagram">
+  <div class="insta-text"><h2 data-t="ig_h">Наскоро на Инстаграм</h2><p data-t="ig_p"></p></div>
+  <div class="insta-raster"></div>
+</section>
+
+<section class="handy" id="app">
+  <img class="handy-bild" src="assets/img/telefon-1000.webp" width="1000" height="1250" loading="lazy" decoding="async" alt="" data-ta="alt:app_shot">
+  <div class="handy-text"><h2 data-t="app_h">КРЦ! на твојот телефон</h2><p class="nur-gross" data-t="app_p"></p><p class="nur-klein" data-t="app_p2"></p>
+    <div class="handy-qr"><a href="app/"><img src="assets/img/qr-app.svg" width="220" height="220" alt="" data-ta="alt:qr"></a><ul><li data-t="ios"></li><li data-t="android"></li></ul></div>
+    <div class="handy-tasten"><button class="knopf hell" id="installieren" type="button" hidden data-t="install"></button><a class="knopf hell" href="app/" data-t="nav_app">Отвори апликација</a></div></div>
+</section>
+</main>
+<footer class="fuss"><img src="assets/img/krc-hell.svg" alt="KRC!" width="200" height="71" loading="lazy"><p data-t="foot"></p><nav aria-label="KRC!"><a href="#menue" data-t="nav_menu"></a><a href="#bauen" data-t="nav_build"></a><a href="#krach" data-t="nav_krach"></a><a href="#lokal" data-t="nav_place"></a><a href="app/" data-t="nav_app"></a></nav><p class="fuss-klein" data-t="al_note"></p></footer>
+<dialog class="blatt" id="blatt"></dialog>
+</body>
+</html>

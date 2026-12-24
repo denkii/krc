@@ -1,0 +1,58 @@
+/* KRC! Grundlagen, gemeinsam fuer Webseite und App */
+@font-face { font-family: KRC; src: url(../fonts/geologica-krc.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --aub: #2B0B1C; --red: #D42A1C; --amb: #FFB21A; --crm: #FFF4E4; --pnk: #E84A86; --grn: #1C6A3B; --blu: #1767AE; --rand: clamp(1.1rem, 4vw, 4rem); --bruch: polygon(0 0, calc(100% - 3px) 0, calc(100% - 9px) 24%, 100% 41%, calc(100% - 7px) 63%, calc(100% - 1px) 79%, calc(100% - 6px) 100%, 0 100%); color-scheme: light; }
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; font: 450 1.0625rem/1.5 KRC, system-ui, sans-serif; font-variation-settings: 'SHRP' 0; color: var(--aub); background: var(--crm); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; } ol, ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 900; font-variation-settings: 'SHRP' 100; letter-spacing: -.028em; line-height: .95; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 6.6vw, 6rem); }
+p { text-wrap: pretty; max-width: 62ch; }
+img, svg, canvas { display: block; max-width: 100%; } img { height: auto; }
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; } button { cursor: pointer; border: 0; background: none; padding: 0; text-align: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sprung { position: absolute; left: -999px; } .sprung:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--aub); color: var(--crm); padding: .7rem 1rem; }
+/* Text erst zeigen, wenn die Sprache feststeht; Notausgang nach 2,5 s */
+.js:not(.da) [data-t] { opacity: 0; animation: zeig 0s 2.5s forwards; } @keyframes zeig { to { opacity: 1; } }
+/* Knoepfe: rechte Kante wie abgebrochene Kruste */
+.knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .55rem 1.75rem .6rem 1.4rem; background: var(--aub); color: var(--crm); font-weight: 700; font-size: 1.0625rem; line-height: 1.1; text-decoration: none; clip-path: var(--bruch); transition: background-color .15s, transform .12s; }
+.knopf:hover { background: #45132E; } .knopf:active { transform: scale(.965) rotate(-.6deg); } .knopf:focus-visible { outline-offset: -7px; } .knopf:disabled { opacity: .5; cursor: default; }
+.knopf.hell { background: var(--crm); color: var(--aub); } .knopf.hell:hover { background: #fff; }
+.knopf.leise { background: color-mix(in srgb, currentColor 13%, transparent); color: inherit; } .knopf.leise:hover { background: color-mix(in srgb, currentColor 20%, transparent); }
+.knopf.klein { min-height: 2.75rem; font-size: .98rem; padding: .4rem 1.35rem .45rem 1rem; }
+.textknopf { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .28em; min-height: 2.75rem; display: inline-flex; align-items: center; } .textknopf:hover { text-decoration-thickness: 4px; }
+.sprache { appearance: none; background: color-mix(in srgb, currentColor 14%, transparent); border: 0; min-height: 2.75rem; padding: 0 .9rem; font-weight: 600; border-radius: 0; } .sprache option { color: #111; background: #fff; } .sprachwahl { position: relative; display: inline-grid; } .sprachwahl b { display: none; }
+#meldung { position: fixed; left: 50%; bottom: calc(var(--unten, 0px) + 1.1rem + env(safe-area-inset-bottom)); translate: -50% 160%; opacity: 0; visibility: hidden; z-index: 60; display: flex; gap: 1.2rem; align-items: center; background: var(--aub); color: var(--crm); padding: .8rem 1.2rem; font-weight: 600; max-width: calc(100vw - 2rem); transition: translate .3s cubic-bezier(.2, 1.3, .4, 1), opacity .2s, visibility 0s .3s; } #meldung.an { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s; } #meldung a, #meldung button { color: var(--amb); font-weight: 700; white-space: nowrap; }
+
+/* ---------- Baukasten ---------- */
+.bk { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+.bk-buehne { position: relative; min-height: 34rem; background: var(--amb); overflow: hidden; } .bk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .3s; } .bk-canvas:active { cursor: grabbing; }
+.bk-poster { position: absolute; inset: 0; margin: auto; width: 74%; opacity: .001; } .ohne3d .bk-poster { opacity: 1; } .ohne3d .bk-canvas { display: none; } .bereit .bk-canvas { opacity: 1; }
+.bk-hint { position: absolute; left: 0; right: 0; bottom: 1.1rem; margin: auto; text-align: center; font-size: .95rem; font-weight: 600; pointer-events: none; }
+.bk-wahl { background: var(--crm); padding: clamp(1.2rem, 2.6vw, 2.4rem); display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.bk-schritte { display: flex; gap: .15rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(clamp(1.2rem, 2.6vw, 2.4rem) * -1); padding-inline: clamp(1.2rem, 2.6vw, 2.4rem); } .bk-schritte::-webkit-scrollbar { display: none; }
+.bk-tab { flex: none; padding: .5rem .8rem .6rem; min-height: 2.75rem; font-weight: 650; border-bottom: 4px solid transparent; } .bk-tab[aria-selected="true"] { border-color: var(--red); font-weight: 850; font-variation-settings: 'SHRP' 100; } .bk-tab:focus-visible { outline-offset: -3px; }
+.bk-kopf { min-height: 1.5em; }
+.bk-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr)); gap: .55rem; align-content: start; flex: 1; }
+.bk-kachel { position: relative; display: grid; grid-template-rows: 1fr auto auto; padding: .35rem .75rem .7rem; background: #F6E3C6; min-height: 8.6rem; text-align: left; transition: background-color .12s, color .12s; } .bk-kachel:hover { background: #F1D6AE; }
+.bk-kachel img { width: 100%; height: 5.4rem; object-fit: contain; align-self: center; } .bk-kachel img.fehlt { visibility: hidden; }
+.bk-kachel .n { font-weight: 700; line-height: 1.15; hyphens: auto; } .bk-kachel .p { font-size: .95rem; font-variant-numeric: tabular-nums; }
+.bk-kachel[aria-checked="true"] { background: var(--aub); color: var(--crm); } .bk-kachel[aria-checked="true"]::after { content: ''; position: absolute; right: .6rem; top: .65rem; width: .55rem; height: 1rem; border: solid var(--amb); border-width: 0 4px 4px 0; rotate: 42deg; } .bk-kachel:focus-visible { outline: 3px solid var(--red); outline-offset: 1px; z-index: 1; }
+.bk-kachel.ohne { align-content: end; }
+.bk-fuss { display: flex; justify-content: space-between; align-items: center; gap: .8rem; border-top: 3px solid var(--aub); padding-top: 1rem; }
+.bk-preis { display: block; font-weight: 900; font-size: 2.3rem; line-height: 1; font-variation-settings: 'SHRP' 100; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .bk-info { font-size: .92rem; line-height: 1.35; min-height: 2.7em; } .bk-tasten { display: flex; gap: .5rem; }
+.bk > .bk-wahl > .textknopf { align-self: start; }
+
+/* ---------- Krach-Messer ---------- */
+.kr-mess { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1rem; }
+.kr-gitter { width: 100%; height: auto; } .kr-gitter path { fill: color-mix(in srgb, var(--crm) 9%, transparent); transition: fill .28s; } .kr-gitter path.an { fill: var(--amb); transition-duration: .04s; } .kr-gitter path.an:nth-child(3n) { fill: var(--red); } .kr-gitter path.an:nth-child(7n) { fill: var(--pnk); }
+.kr-werte { display: grid; justify-items: center; } .kr-zahl { font-weight: 500; font-size: clamp(7rem, 23vw, 19rem); line-height: .82; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .kr-wort { font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 750; min-height: 1.5em; margin-top: 1rem; }
+.kr-mic { background: var(--amb); color: var(--aub); } .kr-mic:hover { background: #FFC24A; } .kr-mic[aria-pressed="true"] { background: var(--crm); }
+.kr-tasten { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; } .kr-best { font-weight: 700; min-height: 1.5em; } .kr-note { font-size: .92rem; opacity: .86; max-width: 46ch; }
+@media (max-width: 860px) {
+  .bk { grid-template-columns: minmax(0, 1fr); } .bk-buehne { min-height: 0; height: min(84vw, 46svh); } .bk-hint { bottom: .5rem; }
+  .bk-kacheln { grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr)); } .bk-kachel { min-height: 7.4rem; padding: .25rem .6rem .6rem; font-size: .96rem; } .bk-kachel img { height: 4.3rem; } .bk-preis { font-size: 1.75rem; white-space: nowrap; } .bk-tasten .knopf { min-height: 3rem; padding-inline: 1rem 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }

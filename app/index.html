@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="mk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRC!</title>
+<meta name="description" content="КРЦ! мени, состави своја кора, мери го крцот. Преглед на концепт, без вистински нарачки.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#D42A1C"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KRC!"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/img/icon-180.png"><link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/geologica-krc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/basis.css"><link rel="stylesheet" href="../assets/css/app.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="../assets/js/app.js"></script>
+</head>
+<body>
+<header class="oben"><a href="../" class="oben-logo" data-ta="aria-label:site"><img src="../assets/img/krc-hell.svg" alt="KRC!" width="96" height="34"></a><span class="sprache-platz"></span><button class="korbknopf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.800 11.500H4.800Z"/><path class="henkel" d="M7.500 9c0-3.500 1.800-6 4.500-6s4.500 2.500 4.500 6"/></svg><span class="korb-wort" data-t="cart">Кошничка</span><b class="korb-zahl" hidden></b></button></header>
+<p class="netz" hidden data-t="offline"></p>
+<main>
+  <section class="seite" id="s-menue"><div class="hinzu" hidden></div><div class="filter" role="group" data-ta="aria-label:tab_menu"></div><div class="liste"></div></section>
+  <section class="seite" id="s-bauen" hidden><h1 class="nur-lesen" data-t="build_h">Состави своја кора</h1><div class="bk" id="baukasten"></div></section>
+  <section class="seite" id="s-krach" hidden><h1 data-t="krach_h">Колку е гласен твојот залак?</h1><p class="lead" data-t="krach_p"></p><div id="krachmesser"></div></section>
+  <section class="seite" id="s-karte" hidden></section>
+</main>
+<nav class="reiter" aria-label="KRC!">
+  <a href="#menue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span data-t="tab_menu">Мени</span></a>
+  <a href="#bauen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c3-5 17-5 20 0l-1 3H3zM3 13h18v3H3zM3 18h18c-1 3-17 3-18 0z"/></svg><span data-t="tab_build">Состави</span></a>
+  <a href="#krach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h3v4H2zM7 6h3v12H7zM12 2h3v20h-3zM17 7h3v10h-3zM22 10h1v4h-1z"/></svg><span data-t="tab_krach">Крц</span></a>
+  <a href="#karte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z"/><g class="loch"><circle cx="7" cy="12" r="1.900"/><circle cx="12" cy="12" r="1.900"/><circle cx="17" cy="12" r="1.900"/></g></svg><span data-t="tab_card">Картичка</span></a>
+</nav>
+<dialog class="lade" id="lade"></dialog>
+<noscript><p style="padding:1rem">KRC! braucht JavaScript.</p></noscript>
+</body>
+</html>
